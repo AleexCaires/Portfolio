@@ -33,8 +33,8 @@ export default function Hero() {
           <HeroText>
             <HeroTitle>Full-stack engineer based in London</HeroTitle>
             <HeroName>Alex Caires</HeroName>
-            <HeroDescription>I design and build calm, high-trust interfaces that make complex products feel clear and usable.</HeroDescription>
-            <HeroWord>I work across product UI, APIs, and full-stack systems with a focus on scalable architecture, accessibility, and polished interaction design.</HeroWord>
+            <HeroDescription>I build internal platforms and AI automation that take manual work off teams&apos; plates.</HeroDescription>
+            <HeroWord>I work across React, Node.js and Google Cloud, from API and database design to the UI, and I use Claude Code to turn briefs into working first drafts.</HeroWord>
             <HeroActions>
               <Link href="/#Projects" passHref>
                 <HeroPrimaryLink>See selected work</HeroPrimaryLink>

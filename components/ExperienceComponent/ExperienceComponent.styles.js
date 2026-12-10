@@ -83,6 +83,16 @@ export const ExperienceContainer = styled.div`
         line-height: 1.7;
       }
 
+      ul {
+        margin: 0;
+        padding-left: 18px;
+        line-height: 1.7;
+      }
+
+      li + li {
+        margin-top: 8px;
+      }
+
       p:first-of-type {
         margin-bottom: 12px;
         font-size: 0.82rem;
@@ -221,6 +231,20 @@ export const Content = styled.div`
     line-height: 1.8;
     max-width: 58ch;
     margin: 0;
+  }
+  ul {
+    margin: 0;
+    padding-left: 20px;
+    max-width: 64ch;
+    color: ${(p) => p.theme.color.textMuted};
+    line-height: 1.7;
+    font-weight: 500;
+  }
+  li + li {
+    margin-top: 10px;
+  }
+  li::marker {
+    color: ${(p) => p.theme.color.primaryColor};
   }
   p:first-of-type {
     margin-top: 0;

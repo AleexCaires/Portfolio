@@ -4,6 +4,19 @@ import { FaAngleDown } from "react-icons/fa";
 
 import { ExperienceContainer, Tabs, ContentContainer, Content } from "./ExperienceComponent.styles";
 
+function Description({ text }) {
+  if (Array.isArray(text)) {
+    return (
+      <ul>
+        {text.map((item) => (
+          <li key={item}>{item}</li>
+        ))}
+      </ul>
+    );
+  }
+  return <p>{text}</p>;
+}
+
 export function ExperienceMobile({ data }) {
   const [expanded, setExpanded] = useState("");
   const expandedCompany = expanded || data[0]?.company;
@@ -26,7 +39,7 @@ export function ExperienceMobile({ data }) {
                 {item.position} @ <span>{item.company}</span>
               </h1>
               <p>{item.date}</p>
-              <p>{item.description}</p>
+              <Description text={item.description} />
             </div>
           </li>
         ))}
@@ -66,7 +79,7 @@ function ContentComponent({ position, company, date, description, active }) {
         {position} @ <span>{company}</span>
       </h1>
       <p>{date}</p>
-      <p>{description}</p>
+      <Description text={description} />
     </Content>
   );
 }

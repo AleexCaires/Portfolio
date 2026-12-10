@@ -6,7 +6,7 @@ import { AboutSection, AboutWrapper, Octagon, SkillItem, SkillsList, Text } from
 import { Links } from "../Links/Links";
 
 export default function About() {
-  const startYear = 2018;
+  const startYear = 2020;
   const currentYear = new Date().getFullYear();
   const experienceYears = currentYear - startYear;
 
@@ -24,11 +24,11 @@ export default function About() {
             <p>What I enjoy most is the space where UI craft, API design, and maintainable full-stack architecture overlap. Outside of work you&apos;ll usually find me hiking, training, or riding trails.</p>
             <SkillsList>
               <SkillItem>React</SkillItem>
-              <SkillItem>Next.js</SkillItem>
               <SkillItem>TypeScript</SkillItem>
-              <SkillItem>Design Systems</SkillItem>
-              <SkillItem>Accessibility</SkillItem>
-              <SkillItem>Performance</SkillItem>
+              <SkillItem>Node.js</SkillItem>
+              <SkillItem>PostgreSQL</SkillItem>
+              <SkillItem>Google Cloud</SkillItem>
+              <SkillItem>Claude Code</SkillItem>
             </SkillsList>
             <p>
               If you want a fuller picture of my background, you can view my LinkedIn profile{" "}

@@ -9,10 +9,10 @@ export const Container = styled.section`
   padding: 32px 20px;
 
   ${media.greaterThan(breakpoints.small())`
-        padding: 72px 28px;
+        padding: 56px 28px;
     `}
 
   ${media.greaterThan(breakpoints.large())`
-        padding: 104px 40px;
+        padding: 72px 40px;
     `}
 `;
