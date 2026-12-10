@@ -20,6 +20,33 @@ export const animation = keyframes`
 
 `;
 
+const glowDrift = keyframes`
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  33% {
+    transform: translate3d(6%, 4%, 0) scale(1.08);
+  }
+  66% {
+    transform: translate3d(-4%, 7%, 0) scale(0.96);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+`;
+
+const glowDriftAlt = keyframes`
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-8%, -5%, 0) scale(1.12);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+`;
+
 export const HeroSection = styled.section`
   position: relative;
   display: flex;
@@ -33,13 +60,32 @@ export const HeroSection = styled.section`
   background-repeat: no-repeat;
   background-position: center;
   box-shadow: inset 0 0 0 1000px rgba(7, 21, 33, 0.86);
+  overflow: hidden;
 
-  &:before {
+  &:before,
+  &:after {
     content: "";
     position: absolute;
-    inset: 0;
-    background: radial-gradient(circle at 15% 20%, rgba(255, 143, 61, 0.22), transparent 24%), radial-gradient(circle at 80% 18%, rgba(56, 119, 170, 0.18), transparent 22%);
+    inset: -20%;
     pointer-events: none;
+    will-change: transform;
+  }
+
+  &:before {
+    background: radial-gradient(circle at 25% 30%, rgba(255, 143, 61, 0.22), transparent 22%), radial-gradient(circle at 70% 75%, rgba(255, 143, 61, 0.08), transparent 20%);
+    animation: ${glowDrift} 22s ease-in-out infinite;
+  }
+
+  &:after {
+    background: radial-gradient(circle at 72% 28%, rgba(56, 119, 170, 0.2), transparent 22%), radial-gradient(circle at 35% 80%, rgba(56, 119, 170, 0.1), transparent 18%);
+    animation: ${glowDriftAlt} 28s ease-in-out infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &:before,
+    &:after {
+      animation: none;
+    }
   }
 
   @media (min-width: 768px) {
