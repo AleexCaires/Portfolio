@@ -25,10 +25,10 @@ const glowDrift = keyframes`
     transform: translate3d(0, 0, 0) scale(1);
   }
   33% {
-    transform: translate3d(6%, 4%, 0) scale(1.08);
+    transform: translate3d(12%, 8%, 0) scale(1.15);
   }
   66% {
-    transform: translate3d(-4%, 7%, 0) scale(0.96);
+    transform: translate3d(-8%, 12%, 0) scale(0.92);
   }
   100% {
     transform: translate3d(0, 0, 0) scale(1);
@@ -40,7 +40,7 @@ const glowDriftAlt = keyframes`
     transform: translate3d(0, 0, 0) scale(1);
   }
   50% {
-    transform: translate3d(-8%, -5%, 0) scale(1.12);
+    transform: translate3d(-14%, -9%, 0) scale(1.2);
   }
   100% {
     transform: translate3d(0, 0, 0) scale(1);
@@ -72,13 +72,13 @@ export const HeroSection = styled.section`
   }
 
   &:before {
-    background: radial-gradient(circle at 25% 30%, rgba(255, 143, 61, 0.22), transparent 22%), radial-gradient(circle at 70% 75%, rgba(255, 143, 61, 0.08), transparent 20%);
-    animation: ${glowDrift} 22s ease-in-out infinite;
+    background: radial-gradient(circle at 25% 30%, rgba(255, 143, 61, 0.34), transparent 24%), radial-gradient(circle at 70% 75%, rgba(255, 143, 61, 0.16), transparent 22%);
+    animation: ${glowDrift} 14s ease-in-out infinite;
   }
 
   &:after {
-    background: radial-gradient(circle at 72% 28%, rgba(56, 119, 170, 0.2), transparent 22%), radial-gradient(circle at 35% 80%, rgba(56, 119, 170, 0.1), transparent 18%);
-    animation: ${glowDriftAlt} 28s ease-in-out infinite;
+    background: radial-gradient(circle at 72% 28%, rgba(56, 119, 170, 0.34), transparent 24%), radial-gradient(circle at 35% 80%, rgba(56, 119, 170, 0.18), transparent 20%);
+    animation: ${glowDriftAlt} 18s ease-in-out infinite;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -93,6 +93,31 @@ export const HeroSection = styled.section`
     padding: 40px 0 56px;
   }
 `;
+const gridPan = keyframes`
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(64px, 64px, 0);
+  }
+`;
+
+export const HeroGrid = styled.div`
+  position: absolute;
+  inset: -64px;
+  pointer-events: none;
+  background-image: linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 64px 64px;
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 45%, #000 30%, transparent 100%);
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 45%, #000 30%, transparent 100%);
+  animation: ${gridPan} 10s linear infinite;
+  will-change: transform;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+`;
+
 export const HeroContent = styled(Container)`
   display: flex;
   position: relative;

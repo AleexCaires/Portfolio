@@ -2,6 +2,7 @@ import React from "react";
 import Link from "next/link";
 import {
   HeroSection,
+  HeroGrid,
   HeroLine,
   HeroTitle,
   HeroDescription,
@@ -28,6 +29,7 @@ export default function Hero() {
   return (
     <>
       <HeroSection id="Home">
+        <HeroGrid aria-hidden="true" />
         <HeroContent>
           <HeroLine></HeroLine>
           <HeroText>
