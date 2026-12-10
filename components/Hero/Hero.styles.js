@@ -1,5 +1,4 @@
 import styled, { keyframes } from "styled-components";
-import { transparentize } from "polished";
 import { AiOutlineDown } from "react-icons/ai";
 import { FiGithub, FiCodepen, FiLinkedin, FiTwitter } from "react-icons/fi";
 import { Container } from "../Container/Container";
@@ -55,12 +54,21 @@ export const HeroSection = styled.section`
   justify-content: center;
   min-height: calc(100vh - 64px);
   padding: 32px 0 48px;
-  background-image: linear-gradient(0deg, ${(p) => p.theme.color.mainBG} 0%, ${(p) => transparentize(1, p.theme.color.mainBG)} 50%), url("/background.jpg");
-  background-size: cover;
-  background-repeat: no-repeat;
-  background-position: center;
-  box-shadow: inset 0 0 0 1000px rgba(7, 21, 33, 0.86);
   overflow: hidden;
+
+  @media (min-width: 768px) {
+    min-height: calc(100vh - 78px);
+    padding: 40px 0 56px;
+  }
+`;
+
+export const HeroBackdrop = styled.div`
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 62%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 62%, transparent 100%);
 
   &:before,
   &:after {
@@ -72,12 +80,12 @@ export const HeroSection = styled.section`
   }
 
   &:before {
-    background: radial-gradient(circle at 25% 30%, rgba(255, 143, 61, 0.34), transparent 24%), radial-gradient(circle at 70% 75%, rgba(255, 143, 61, 0.16), transparent 22%);
+    background: radial-gradient(circle at 25% 30%, rgba(255, 143, 61, 0.3), transparent 24%), radial-gradient(circle at 70% 75%, rgba(255, 143, 61, 0.14), transparent 22%);
     animation: ${glowDrift} 14s ease-in-out infinite;
   }
 
   &:after {
-    background: radial-gradient(circle at 72% 28%, rgba(56, 119, 170, 0.34), transparent 24%), radial-gradient(circle at 35% 80%, rgba(56, 119, 170, 0.18), transparent 20%);
+    background: radial-gradient(circle at 72% 28%, rgba(56, 119, 170, 0.32), transparent 24%), radial-gradient(circle at 35% 80%, rgba(56, 119, 170, 0.16), transparent 20%);
     animation: ${glowDriftAlt} 18s ease-in-out infinite;
   }
 
@@ -87,10 +95,59 @@ export const HeroSection = styled.section`
       animation: none;
     }
   }
+`;
 
-  @media (min-width: 768px) {
-    min-height: calc(100vh - 78px);
-    padding: 40px 0 56px;
+const codeScroll = keyframes`
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(0, -50%, 0);
+  }
+`;
+
+export const HeroCode = styled.div`
+  position: absolute;
+  top: 0;
+  right: 2%;
+  width: min(520px, 40%);
+  height: 100%;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, #000 78%, transparent 100%), linear-gradient(to right, transparent 0%, #000 45%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, #000 78%, transparent 100%), linear-gradient(to right, transparent 0%, #000 45%);
+  mask-composite: intersect;
+  opacity: 0.42;
+
+  pre {
+    margin: 0;
+    font-family: "SFMono-Regular", "JetBrains Mono", Menlo, Consolas, monospace;
+    font-size: 14px;
+    line-height: 1.9;
+    color: ${(p) => p.theme.color.textMuted};
+    white-space: pre;
+    animation: ${codeScroll} 40s linear infinite;
+    will-change: transform;
+  }
+
+  .kw {
+    color: ${(p) => p.theme.color.primaryColor};
+  }
+  .str {
+    color: #7fb6e3;
+  }
+  .cm {
+    color: #4f6b85;
+  }
+
+  @media only screen and (max-width: 767px) {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    pre {
+      animation: none;
+    }
   }
 `;
 const gridPan = keyframes`
