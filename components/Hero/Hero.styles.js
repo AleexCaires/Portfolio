@@ -303,6 +303,38 @@ export const ScrollButton = styled(AiOutlineDown).attrs({ as: "a" })`
   cursor: pointer;
 `;
 
+const iconIn = keyframes`
+  from {
+    opacity: 0;
+    transform: translate3d(24px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+`;
+
+const iconFloat = keyframes`
+  0%, 70%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  80% {
+    transform: translate3d(0, -5px, 0);
+  }
+  90% {
+    transform: translate3d(0, 1px, 0);
+  }
+`;
+
+const lineGrow = keyframes`
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+`;
+
 export const Sidebar = styled.div`
   width: 48px;
   position: absolute;
@@ -334,14 +366,50 @@ export const SidebarIcons = styled.div`
   span {
     border: 1px solid rgba(255, 143, 61, 0.35);
     height: 150px;
+    transform-origin: top;
+    animation: ${lineGrow} 0.8s ease-out 1.2s backwards;
+  }
+
+  a:nth-of-type(1) {
+    --delay: 0.4s;
+  }
+  a:nth-of-type(2) {
+    --delay: 0.55s;
+  }
+  a:nth-of-type(3) {
+    --delay: 0.7s;
+  }
+  a:nth-of-type(4) {
+    --delay: 0.85s;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    span,
+    a,
+    a svg {
+      animation: none !important;
+    }
   }
 `;
 
 export const SidebarLink = styled.a`
+  display: block;
   color: inherit;
+  animation: ${iconIn} 0.5s ease-out var(--delay, 0.4s) backwards;
+  transition:
+    color 0.2s ease,
+    transform 0.2s ease,
+    filter 0.2s ease;
 
-  &:hover {
+  svg {
+    animation: ${iconFloat} 6s ease-in-out calc(var(--delay, 0.4s) + 1.5s) infinite;
+  }
+
+  &:hover,
+  &:focus-visible {
     color: ${(p) => p.theme.color.textPrimary};
+    transform: translate3d(-4px, 0, 0) scale(1.12);
+    filter: drop-shadow(0 0 8px rgba(255, 143, 61, 0.65));
   }
 `;
 
