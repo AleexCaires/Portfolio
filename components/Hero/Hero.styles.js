@@ -1,6 +1,6 @@
 import styled, { keyframes } from "styled-components";
 import { AiOutlineDown } from "react-icons/ai";
-import { FiGithub, FiCodepen, FiLinkedin, FiTwitter } from "react-icons/fi";
+import { FiGithub, FiCodepen, FiLinkedin } from "react-icons/fi";
 import { Container } from "../Container/Container";
 import { breakpoints } from "../../theme/breakpoints";
 import media from "styled-media-query";
@@ -483,12 +483,6 @@ export const CodePenIcon = styled(FiCodepen)`
   cursor: pointer;
 `;
 export const LinkedInIcon = styled(FiLinkedin)`
-  width: 25px;
-  height: 25px;
-  margin-bottom: 15px;
-  cursor: pointer;
-`;
-export const TwitterIcon = styled(FiTwitter)`
   width: 25px;
   height: 25px;
   margin-bottom: 15px;

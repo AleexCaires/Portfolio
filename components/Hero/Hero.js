@@ -23,7 +23,6 @@ import {
   GitIcon,
   CodePenIcon,
   LinkedInIcon,
-  TwitterIcon,
   ScrollDownButton,
 } from "./Hero.styles";
 
@@ -126,9 +125,6 @@ export default function Hero() {
             </SidebarLink>
             <SidebarLink aria-label="LinkedIn profile" target="_blank" href="https://www.linkedin.com/in/alex-caires-b7b39b174/" rel="noopener noreferrer">
               <LinkedInIcon></LinkedInIcon>
-            </SidebarLink>
-            <SidebarLink aria-label="Twitter profile" target="_blank" href="https://twitter.com/tiiagoaleex" rel="noopener noreferrer">
-              <TwitterIcon></TwitterIcon>
             </SidebarLink>
             <span></span>
           </SidebarIcons>
